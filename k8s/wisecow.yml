@@ -119,9 +119,8 @@ spec:
           volumeMounts:
             - name: app-tmp
               mountPath: /app/tmp
-      volumes: 
-        - name: app-tmp
-          emptyDir: {}
+     
+        
 
         - name: nginx-tls
           image: nginx:stable-alpine
@@ -195,6 +194,9 @@ spec:
           emptyDir: {}
 
         - name: nginx-run
+          emptyDir: {}
+
+        - name: app-tmp
           emptyDir: {}
 
       restartPolicy: Always
