@@ -165,7 +165,7 @@ jobs:
 
       - name: Apply Kubernetes Manifests
         run: |
-          kubectl apply -f k8s/
+          kubectl apply -f k8s/wisecow.yml
 
       - name: Deploy Wisecow
         run: |
