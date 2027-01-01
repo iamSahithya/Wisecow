@@ -13,8 +13,7 @@ locals {
 # -------------------------
 
 module "vpc" {
-  source  = "terraform-aws-modules/vpc/aws"
-  version = "6.9.0"
+  source = "git::https://github.com/terraform-aws-modules/terraform-aws-vpc.git?ref=de96717ffa9ef9315ea14687055c0d53f85db5c6"
 
   name = "wisecow-vpc"
   cidr = "10.0.0.0/16"
@@ -57,8 +56,7 @@ module "vpc" {
 # -------------------------
 
 module "eks" {
-  source  = "terraform-aws-modules/eks/aws"
-  version = "21.31.0"
+  source  = "git::https://github.com/terraform-aws-modules/terraform-aws-eks.git?ref=f057d60777dce405957db9afe9a22cac1783a365"
 
   name               = var.cluster_name
   kubernetes_version = var.cluster_version

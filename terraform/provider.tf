@@ -23,4 +23,9 @@ provider "aws" {
 
 data "aws_availability_zones" "available" {
   state = "available"
+
+   filter {
+    name   = "zone-id"
+    values = ["aps1-az1", "aps1-az3"]
+  }
 }
