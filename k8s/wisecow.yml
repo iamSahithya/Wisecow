@@ -137,6 +137,12 @@ spec:
               mountPath: /etc/nginx/tls
               readOnly: true
 
+            - name: nginx-cache
+              mountPath: /var/cache/nginx
+
+            - name: nginx-run
+              mountPath: /var/run
+
           resources:
             requests:
               cpu: "50m"
@@ -178,6 +184,12 @@ spec:
         - name: tls-certificate
           secret:
             secretName: wisecow-tls
+        
+        - name: nginx-cache
+          emptyDir: {}
+
+        - name: nginx-run
+          emptyDir: {}
 
       restartPolicy: Always
 
