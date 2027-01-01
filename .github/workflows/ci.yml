@@ -71,7 +71,7 @@ jobs:
           exit-code: '1'
           ignore_unfixed: true
           vuln-type: 'os,library'
-          severity: HIGH, CRITICAL
+          severity: 'HIGH,CRITICAL'
       - name: Push Docker Image
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
@@ -139,6 +139,21 @@ jobs:
           aws eks update-kubeconfig \
             --region ${{ vars.AWS_REGION }} \
             --name ${{ vars.EKS_CLUSTER_NAME }}
+
+      - name: Inject TLS credentials and deploy Kubernetes manifests
+        env:
+          TLS_CERT: ${{ secrets.TLS_CERT }}
+          TLS_KEY: ${{ secrets.TLS_KEY }}
+        run: |
+          export TLS_CERT_B64=$(printf '%s' "$TLS_CERT" | base64 -w 0)
+          export TLS_KEY_B64=$(printf '%s' "$TLS_KEY" | base64 -w 0)
+
+          envsubst '${TLS_CERT_B64} ${TLS_KEY_B64}' \
+            < k8s/wisecow.yml > /tmp/wisecow.yml
+
+            kubectl apply -f /tmp/wisecow.yml
+
+            rm -f /tmp/wisecow.yml
 
       - name: Apply Kubernetes Manifests
         run: |
