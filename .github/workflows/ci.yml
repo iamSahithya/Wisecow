@@ -165,10 +165,6 @@ jobs:
 
           rm -f /tmp/wisecow.yml
 
-      - name: Apply Kubernetes Manifests
-        run: |
-          kubectl apply -f k8s/wisecow.yml
-
       - name: Deploy Wisecow
         run: |
           kubectl set image deployment/wisecow-app \
