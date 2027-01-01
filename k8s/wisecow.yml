@@ -116,13 +116,7 @@ spec:
             capabilities:
               drop:
                 - ALL
-          volumeMounts:
-            - name: app-response
-              mountPath: /app/response
-              subPath: response
      
-        
-
         - name: nginx-tls
           image: nginx:stable-alpine
           imagePullPolicy: Always
@@ -197,9 +191,6 @@ spec:
         - name: nginx-run
           emptyDir: {}
 
-        - name: app-response
-
-          emptyDir: {}
 
       restartPolicy: Always
 
