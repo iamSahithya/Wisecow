@@ -148,11 +148,6 @@ jobs:
             --region ${{ vars.AWS_REGION }} \
             --name ${{ vars.EKS_CLUSTER_NAME }}
 
-      - name: Create namespace if it does not exist
-        run: |
-          kubectl get namespace wisecow-ns || \
-          kubectl create -f k8s/namespace.yml
-
       - name: Inject TLS credentials and deploy Kubernetes manifests
         env:
           TLS_CERT: ${{ secrets.TLS_CERT }}
