@@ -158,10 +158,12 @@ jobs:
 
           envsubst '${TLS_CERT_B64} ${TLS_KEY_B64}' \
             < k8s/wisecow.yml > /tmp/wisecow.yml
+          
+          grep -A5 'kind: Secret' /tmp/wisecow.yml
 
-            kubectl apply -f /tmp/wisecow.yml
+          kubectl apply -f /tmp/wisecow.yml
 
-            rm -f /tmp/wisecow.yml
+          rm -f /tmp/wisecow.yml
 
       - name: Apply Kubernetes Manifests
         run: |
