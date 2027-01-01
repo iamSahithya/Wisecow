@@ -64,7 +64,7 @@ jobs:
             .
       
       - name: Scan docker image
-        uses: aquasecurity/trivy-action
+        uses: aquasecurity/trivy-action@master
         with:
           image-ref: ${{ env.WISECOW_IMAGE }}:${{ env.IMAGE_TAG }}
           format: table
