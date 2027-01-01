@@ -7,10 +7,11 @@ kind: Namespace
 metadata:
   name: wisecow-ns
 
+---
 #----------------------------------------------
 #               Config Map
 #-----------------------------------------------
----
+
 apiVersion: v1
 kind: ConfigMap
 metadata:
@@ -37,10 +38,10 @@ data:
         }
     }
 
+---
 #-----------------------------------------------
 #             Secret
 #----------------------------------------------
----
 apiVersion: v1
 kind: Secret
 metadata:
@@ -51,10 +52,11 @@ data:
   tls.crt: ${TLS_CERT_B64}
   tls.key: ${TLS_KEY_B64}
 
+---
 #-----------------------------------------------
 #           Deployment
 #-----------------------------------------------
----
+
 apiVersion: apps/v1
 kind: Deployment
 metadata: 
@@ -149,10 +151,11 @@ spec:
 
       restartPolicy: Always
 
+---
 #------------------------------------------------
 #                 Service
 #------------------------------------------------
----
+
 apiVersion: v1
 kind: Service
 metadata:
