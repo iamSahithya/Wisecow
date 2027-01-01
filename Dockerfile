@@ -21,7 +21,8 @@ WORKDIR /app
 COPY wisecow.sh .
 
 # 6. Create writable directory for FIFO
-RUN chown -R appuser:appuser /app &&\
+RUN touch /app/response && \
+    chown -R appuser:appuser /app &&\
     chmod +x /app/wisecow.sh
 
 # 7. Switch to non-root user

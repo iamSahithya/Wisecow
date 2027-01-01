@@ -119,6 +119,7 @@ spec:
           volumeMounts:
             - name: app-response
               mountPath: /app/response
+              subPath: response
      
         
 
