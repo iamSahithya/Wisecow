@@ -117,8 +117,8 @@ spec:
               drop:
                 - ALL
           volumeMounts:
-            - name: app-tmp
-              mountPath: /app/tmp
+            - name: app-response
+              mountPath: /app/response
      
         
 
@@ -196,7 +196,8 @@ spec:
         - name: nginx-run
           emptyDir: {}
 
-        - name: app-tmp
+        - name: app-response
+
           emptyDir: {}
 
       restartPolicy: Always

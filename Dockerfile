@@ -30,8 +30,6 @@ USER appuser
 # 8. Application port
 EXPOSE 4499
 
-WORKDIR /app/tmp
-
 # 9. Start application
 CMD ["./wisecow.sh"]
 
