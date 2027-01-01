@@ -40,12 +40,12 @@ module "vpc" {
   map_public_ip_on_launch = true
 
   public_subnet_tags = {
-    "kubernetes.io/role/elb" = "1"
+    "kubernetes.io/role/elb"            = "1"
     "kubernetes.io/cluster/wisecow-eks" = "shared"
   }
 
   private_subnet_tags = {
-    "kubernetes.io/role/internal-elb" = "1"
+    "kubernetes.io/role/internal-elb"   = "1"
     "kubernetes.io/cluster/wisecow-eks" = "shared"
   }
 
@@ -104,7 +104,7 @@ module "eks" {
 
     vpc-cni = {
       before_compute = true
-      most_recent   = true
+      most_recent    = true
     }
 
     eks-pod-identity-agent = {
@@ -123,7 +123,7 @@ module "eks" {
       max_size     = 3
       desired_size = 2
 
-      ami_type = "AL2023_x86_64_STANDARD"
+      ami_type  = "AL2023_x86_64_STANDARD"
       disk_size = 30
     }
   }

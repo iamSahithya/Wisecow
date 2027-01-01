@@ -15,8 +15,8 @@ provider "aws" {
 
   default_tags {
     tags = {
-      Project     = "Wisecow"
-      ManagedBy   = "Terraform"
+      Project   = "Wisecow"
+      ManagedBy = "Terraform"
     }
   }
 }
